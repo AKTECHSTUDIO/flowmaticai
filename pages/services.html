@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Services — Flowmatic</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--ink:#0a0a0a;--ink2:#3a3a3a;--ink3:#888;--bg:#faf9f6;--bg2:#f2f0eb;--bg3:#e8e5de;--pop:#d4522a;--pop2:#e8a87c;--card:#fff;--r:12px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(250,249,246,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.07);}
+.logo{font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--ink);text-decoration:none;}
+.logo span{color:var(--pop);}
+.back-link{font-size:.875rem;font-weight:500;color:var(--ink2);text-decoration:none;}
+.back-link:hover{color:var(--pop);}
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:none;cursor:pointer;padding:6px;border-radius:8px;transition:background .2s;}
+.nav-hamburger:hover{background:var(--bg2);}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s,width .3s;}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;width:0;}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.nav-drawer{position:fixed;top:0;left:0;right:0;bottom:0;z-index:150;pointer-events:none;}
+.nav-drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s;}
+.nav-drawer-panel{position:absolute;top:0;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--bg3);padding:5rem 2rem 2rem;transform:translateY(-110%);transition:transform .35s cubic-bezier(.4,0,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.12);}
+.nav-drawer.open{pointer-events:all;}
+.nav-drawer.open .nav-drawer-bg{background:rgba(0,0,0,.3);}
+.nav-drawer.open .nav-drawer-panel{transform:translateY(0);}
+.nav-drawer ul{list-style:none;display:flex;flex-direction:column;gap:.25rem;}
+.nav-drawer ul li a{display:block;padding:.85rem 1rem;font-size:1rem;font-weight:500;color:var(--ink2);text-decoration:none;border-radius:10px;transition:background .15s;}
+.nav-drawer ul li a:hover{background:var(--bg2);}
+.nav-drawer-divider{height:1px;background:var(--bg3);margin:.75rem 0;}
+.page-hero{padding:9rem 3rem 5rem;text-align:center;background:var(--bg2);}
+.section-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:1rem;}
+.section-sub{color:var(--ink2);line-height:1.7;max-width:560px;font-weight:300;margin:0 auto;}
+.services-list{padding:5rem 3rem;max-width:900px;margin:0 auto;display:grid;gap:2rem;}
+.svc-card{background:var(--card);border:1px solid var(--bg3);border-radius:var(--r);padding:2.5rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;}
+.svc-icon{width:56px;height:56px;background:var(--pop);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.svc-price{display:inline-block;font-size:.75rem;font-weight:600;background:var(--bg2);border:1px solid var(--bg3);border-radius:100px;padding:.2rem .75rem;color:var(--ink2);margin-bottom:.75rem;}
+.svc-title{font-family:'Instrument Serif',serif;font-size:1.4rem;margin-bottom:.5rem;}
+.svc-desc{font-size:.9rem;color:var(--ink2);line-height:1.65;font-weight:300;margin-bottom:1rem;}
+.svc-points{list-style:none;display:grid;gap:.4rem;}
+.svc-points li{font-size:.875rem;color:var(--ink2);display:flex;gap:.5rem;align-items:flex-start;}
+.svc-points li::before{content:'✓';color:var(--pop);font-weight:700;flex-shrink:0;}
+.pricing-note{background:var(--ink);color:#fff;padding:4rem 3rem;text-align:center;}
+.pricing-note h2{font-family:'Instrument Serif',serif;font-size:2rem;margin-bottom:1rem;}
+.pricing-note p{color:rgba(255,255,255,.6);font-size:.95rem;line-height:1.7;max-width:500px;margin:0 auto 2rem;}
+.pricing-note a{display:inline-block;background:var(--pop);color:#fff;padding:.85rem 2rem;border-radius:100px;font-weight:600;text-decoration:none;}
+.pricing-note a:hover{background:#c0431e;}
+.faq-section{padding:5rem 3rem;max-width:720px;margin:0 auto;}
+.faq-title{font-family:'Instrument Serif',serif;font-size:2rem;margin-bottom:2rem;}
+.faq-item{border-bottom:1px solid var(--bg3);padding:1.25rem 0;cursor:pointer;}
+.faq-q{font-size:.95rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.faq-arrow{color:var(--pop);font-size:.9rem;transition:transform .2s;flex-shrink:0;}
+.faq-a{font-size:.875rem;color:var(--ink2);line-height:1.7;font-weight:300;margin-top:.75rem;display:none;}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-arrow{transform:rotate(90deg);}
+footer{background:#050505;color:rgba(255,255,255,.35);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;}
+footer .logo{color:rgba(255,255,255,.6);}
+@media(max-width:768px){
+nav{padding:1rem 1.5rem;}
+.back-link{display:none;}
+.nav-hamburger{display:flex;}
+.page-hero{padding:7rem 1.5rem 3rem;}
+.services-list,.faq-section{padding:3rem 1.5rem;}
+.svc-card{grid-template-columns:1fr;gap:1rem;}
+.pricing-note{padding:3rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo" id="nav-logo">flow<span>matic</span></a>
+  <a href="/" class="back-link">← Back home</a>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer" id="nav-drawer">
+  <div class="nav-drawer-bg" onclick="closeDrawer()"></div>
+  <div class="nav-drawer-panel">
+    <ul>
+      <li><a href="/" onclick="closeDrawer()">← Back home</a></li>
+      <li><a href="/#how" onclick="closeDrawer()">How it works</a></li>
+      <li><a href="/pages/services.html" onclick="closeDrawer()">Services</a></li>
+      <li><a href="/pages/portfolio.html" onclick="closeDrawer()">Our Work</a></li>
+      <li><a href="/#contact" onclick="closeDrawer()">Get in touch</a></li>
+    </ul>
+    <div class="nav-drawer-divider"></div>
+    <div style="font-size:.75rem;color:var(--ink3);text-align:center;">flowmatic — get your shop online</div>
+  </div>
+</div>
+<div id="app"></div>
+<script>
+function toggleDrawer(){
+  var d=document.getElementById('nav-drawer'),b=document.getElementById('nav-hamburger');
+  var o=d.classList.toggle('open');b.classList.toggle('open',o);
+  document.body.style.overflow=o?'hidden':'';
+}
+function closeDrawer(){
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.getElementById('nav-hamburger').classList.remove('open');
+  document.body.style.overflow='';
+}
+fetch('../content.json?v='+Date.now())
+.then(function(r){return r.json();})
+.then(function(d){
+  var sp=d.servicesPage||{};
+  document.getElementById('nav-logo').innerHTML=d.site.brandFirst+'<span>'+d.site.brandAccent+'</span>';
+  var svcs=(sp.items||[]).map(function(s){
+    var pts=(s.points||[]).map(function(p){return '<li>'+p+'</li>';}).join('');
+    return '<div class="svc-card"><div class="svc-icon">'+s.icon+'</div>'+
+      '<div><div class="svc-price">'+s.price+'</div>'+
+      '<div class="svc-title">'+s.title+'</div>'+
+      '<div class="svc-desc">'+s.desc+'</div>'+
+      '<ul class="svc-points">'+pts+'</ul></div></div>';
+  }).join('');
+  var faqs=(sp.faq||[]).map(function(f){
+    return '<div class="faq-item"><div class="faq-q">'+f.q+'<span class="faq-arrow">&#8250;</span></div><div class="faq-a">'+f.a+'</div></div>';
+  }).join('');
+  var f=d.footer||{};
+  document.title='Services — '+(d.site.brandFirst||'')+(d.site.brandAccent||'');
+  document.getElementById('app').innerHTML=
+    '<div class="page-hero"><div class="section-title">'+(sp.heroTitle||'Services')+'</div><p class="section-sub">'+(sp.heroSubtitle||'')+'</p></div>'+
+    '<div class="services-list">'+svcs+'</div>'+
+    '<div class="pricing-note"><h2>Ready to get started?</h2><p>Pricing starts at &#8377;3,999 one-time. No monthly fees unless you want ongoing care. Let\'s have a quick chat about your shop.</p><a href="/#contact">Get in touch &rarr;</a></div>'+
+    '<div class="faq-section"><div class="faq-title">Frequently asked questions</div>'+faqs+'</div>'+
+    '<footer><a href="/" class="logo">'+(d.site.brandFirst||'')+'<span style="color:var(--pop)">'+(d.site.brandAccent||'')+'</span></a>'+
+    '<div>&copy; '+(f.copyright||'')+'</div>'+
+    '<a href="https://wa.me/'+(f.whatsapp||'')+'" style="color:rgba(255,255,255,.35);text-decoration:none;">WhatsApp</a></footer>';
+  document.querySelectorAll('.faq-item').forEach(function(el){
+    el.addEventListener('click',function(){el.classList.toggle('open');});
+  });
+});
+</script>
+</body>
+</html>

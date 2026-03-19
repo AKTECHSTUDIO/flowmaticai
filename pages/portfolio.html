@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Our Work — Flowmatic</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--ink:#0a0a0a;--ink2:#3a3a3a;--ink3:#888;--bg:#faf9f6;--bg2:#f2f0eb;--bg3:#e8e5de;--pop:#d4522a;--pop2:#e8a87c;--card:#fff;--r:12px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(250,249,246,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.07);}
+.logo{font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--ink);text-decoration:none;}
+.logo span{color:var(--pop);}
+.back-link{font-size:.875rem;font-weight:500;color:var(--ink2);text-decoration:none;}
+.back-link:hover{color:var(--pop);}
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:none;cursor:pointer;padding:6px;border-radius:8px;transition:background .2s;}
+.nav-hamburger:hover{background:var(--bg2);}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s,width .3s;}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;width:0;}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.nav-drawer{position:fixed;top:0;left:0;right:0;bottom:0;z-index:150;pointer-events:none;}
+.nav-drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s;}
+.nav-drawer-panel{position:absolute;top:0;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--bg3);padding:5rem 2rem 2rem;transform:translateY(-110%);transition:transform .35s cubic-bezier(.4,0,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.12);}
+.nav-drawer.open{pointer-events:all;}
+.nav-drawer.open .nav-drawer-bg{background:rgba(0,0,0,.3);}
+.nav-drawer.open .nav-drawer-panel{transform:translateY(0);}
+.nav-drawer ul{list-style:none;display:flex;flex-direction:column;gap:.25rem;}
+.nav-drawer ul li a{display:block;padding:.85rem 1rem;font-size:1rem;font-weight:500;color:var(--ink2);text-decoration:none;border-radius:10px;transition:background .15s;}
+.nav-drawer ul li a:hover{background:var(--bg2);}
+.nav-drawer-divider{height:1px;background:var(--bg3);margin:.75rem 0;}
+.page-hero{padding:9rem 3rem 4rem;background:var(--bg);}
+.section-label{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pop);margin-bottom:1rem;}
+.section-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:1rem;}
+.section-sub{color:var(--ink2);line-height:1.7;max-width:560px;font-weight:300;}
+.stats-bar{background:var(--ink);color:#fff;padding:3rem;display:flex;gap:4rem;justify-content:center;flex-wrap:wrap;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Instrument Serif',serif;font-size:2.8rem;letter-spacing:-.03em;color:var(--pop2);}
+.stat-lbl{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.25rem;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;padding:4rem 3rem;}
+.project-card{background:var(--card);border-radius:var(--r);border:1px solid var(--bg3);padding:2rem;transition:transform .2s,box-shadow .2s;}
+.project-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.07);}
+.project-av{width:56px;height:56px;border-radius:12px;background:var(--pop);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:1.5rem;color:#fff;margin-bottom:1.25rem;}
+.project-type{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem;}
+.project-name{font-family:'Instrument Serif',serif;font-size:1.3rem;margin-bottom:.3rem;}
+.project-desc{font-size:.875rem;color:var(--ink2);line-height:1.65;font-weight:300;margin-bottom:1rem;}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.tag{background:var(--bg2);border:1px solid var(--bg3);border-radius:100px;padding:.2rem .65rem;font-size:.72rem;font-weight:500;color:var(--ink2);}
+.project-result{font-size:.82rem;font-weight:600;color:var(--pop);}
+.project-result::before{content:'→ ';}
+footer{background:#050505;color:rgba(255,255,255,.35);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;}
+footer .logo{color:rgba(255,255,255,.6);}
+@media(max-width:768px){
+nav{padding:1rem 1.5rem;}
+.back-link{display:none;}
+.nav-hamburger{display:flex;}
+.page-hero{padding:7rem 1.5rem 3rem;}
+.projects-grid{padding:3rem 1.5rem;grid-template-columns:1fr;}
+.stats-bar{gap:2rem;padding:2rem;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo" id="nav-logo">flow<span>matic</span></a>
+  <a href="/" class="back-link">← Back home</a>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer" id="nav-drawer">
+  <div class="nav-drawer-bg" onclick="closeDrawer()"></div>
+  <div class="nav-drawer-panel">
+    <ul>
+      <li><a href="/" onclick="closeDrawer()">← Back home</a></li>
+      <li><a href="/#how" onclick="closeDrawer()">How it works</a></li>
+      <li><a href="/pages/services.html" onclick="closeDrawer()">Services</a></li>
+      <li><a href="/pages/portfolio.html" onclick="closeDrawer()">Our Work</a></li>
+      <li><a href="/#contact" onclick="closeDrawer()">Get in touch</a></li>
+    </ul>
+    <div class="nav-drawer-divider"></div>
+    <div style="font-size:.75rem;color:var(--ink3);text-align:center;">flowmatic — get your shop online</div>
+  </div>
+</div>
+<div id="app"></div>
+<script>
+function toggleDrawer(){
+  var d=document.getElementById('nav-drawer'),b=document.getElementById('nav-hamburger');
+  var o=d.classList.toggle('open');b.classList.toggle('open',o);
+  document.body.style.overflow=o?'hidden':'';
+}
+function closeDrawer(){
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.getElementById('nav-hamburger').classList.remove('open');
+  document.body.style.overflow='';
+}
+fetch('../content.json?v='+Date.now())
+.then(function(r){return r.json();})
+.then(function(d){
+  var p=d.portfolio||{};
+  document.getElementById('nav-logo').innerHTML=d.site.brandFirst+'<span>'+d.site.brandAccent+'</span>';
+  var stats=(p.stats||[]).map(function(s){
+    return '<div class="stat-item"><div class="stat-num">'+s.number+'</div><div class="stat-lbl">'+s.label+'</div></div>';
+  }).join('');
+  var projects=(p.projects||[]).map(function(proj){
+    var tags=(proj.tags||[]).map(function(t){return '<span class="tag">'+t+'</span>';}).join('');
+    return '<div class="project-card">'+
+      '<div class="project-av">'+proj.initial+'</div>'+
+      '<div class="project-type">'+proj.type+' &middot; '+proj.location+'</div>'+
+      '<div class="project-name">'+proj.name+'</div>'+
+      '<div class="project-desc">'+proj.desc+'</div>'+
+      '<div class="project-tags">'+tags+'</div>'+
+      '<div class="project-result">'+proj.result+'</div>'+
+    '</div>';
+  }).join('');
+  var f=d.footer||{};
+  document.title='Our Work — '+(d.site.brandFirst||'')+(d.site.brandAccent||'');
+  document.getElementById('app').innerHTML=
+    '<div class="page-hero"><div class="section-label">'+(p.label||'Our work')+'</div><div class="section-title">'+(p.title||'')+'</div><p class="section-sub">'+(p.subtitle||'')+'</p></div>'+
+    '<div class="stats-bar">'+stats+'</div>'+
+    '<div class="projects-grid">'+projects+'</div>'+
+    '<footer><a href="/" class="logo">'+(d.site.brandFirst||'')+'<span style="color:var(--pop)">'+(d.site.brandAccent||'')+'</span></a>'+
+    '<div>&copy; '+(f.copyright||'')+'</div>'+
+    '<a href="https://wa.me/'+(f.whatsapp||'')+'" style="color:rgba(255,255,255,.35);text-decoration:none;">WhatsApp</a></footer>';
+});
+</script>
+</body>
+</html>

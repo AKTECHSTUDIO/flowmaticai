@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quick Intake — Flowmatic</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--ink:#0a0a0a;--ink2:#3a3a3a;--bg:#faf9f6;--bg2:#f2f0eb;--bg3:#e8e5de;--pop:#d4522a;--pop2:#e8a87c;--r:12px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4rem 1.5rem;}
+.logo{font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--ink);text-decoration:none;margin-bottom:3rem;display:block;text-align:center;}
+.logo span{color:var(--pop);}
+.card{background:#fff;border:1px solid var(--bg3);border-radius:var(--r);padding:2.5rem;width:100%;max-width:540px;}
+h1{font-family:'Instrument Serif',serif;font-size:1.8rem;margin-bottom:.5rem;}
+.sub{font-size:.9rem;color:var(--ink2);font-weight:300;margin-bottom:2rem;line-height:1.6;}
+.f{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem;}
+.f label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#888;}
+.f input,.f select,.f textarea{padding:.8rem 1rem;border:1.5px solid var(--bg3);border-radius:8px;font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none;background:#fff;transition:border .2s;}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--pop2);}
+.f select{appearance:none;cursor:pointer;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn{width:100%;padding:1rem;border:none;border-radius:100px;background:var(--pop);color:#fff;font-size:.95rem;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:.5rem;}
+.btn:hover{background:#c0431e;}
+.btn:disabled{opacity:.6;cursor:not-allowed;}
+.success{display:none;text-align:center;padding:2rem;}
+.success h2{font-family:'Instrument Serif',serif;font-size:1.8rem;margin-bottom:.5rem;}
+.success p{color:var(--ink2);font-size:.9rem;line-height:1.7;}
+.field-err{font-size:.75rem;color:var(--pop);display:none;}
+.f.error input,.f.error select,.f.error textarea{border-color:var(--pop);}
+.f.error .field-err{display:block;}
+@media(max-width:480px){.row2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<a href="/" class="logo">flow<span>matic</span></a>
+<div class="card" id="form-wrap">
+  <h1>Quick client intake</h1>
+  <p class="sub">Fill this in and Ashish will reach out within 24 hours to discuss your shop and how to get you online.</p>
+  <div class="row2">
+    <div class="f" id="ff-name"><label>Your name</label><input id="f-name" placeholder="Ramesh Patel"/><span class="field-err">Required</span></div>
+    <div class="f" id="ff-phone"><label>WhatsApp number</label><input id="f-phone" type="tel" placeholder="+91 98765 43210"/><span class="field-err">Required</span></div>
+  </div>
+  <div class="f" id="ff-email"><label>Email address</label><input id="f-email" type="email" placeholder="you@example.com"/><span class="field-err">Invalid email</span></div>
+  <div class="f" id="ff-business"><label>Shop / business name</label><input id="f-business" placeholder="Patel Kirana Store"/><span class="field-err">Required</span></div>
+  <div class="row2">
+    <div class="f" id="ff-type"><label>Type of business</label>
+      <select id="f-type">
+        <option value="" disabled selected>Select type</option>
+        <option>Kirana / Grocery store</option>
+        <option>Clothing / Boutique</option>
+        <option>Tiffin / Food service</option>
+        <option>Salon / Parlour</option>
+        <option>Repair / Service shop</option>
+        <option>Street / Market vendor</option>
+        <option>Pharmacy / Medical</option>
+        <option>Stationery / Books</option>
+        <option>Other</option>
+      </select>
+      <span class="field-err">Required</span>
+    </div>
+    <div class="f" id="ff-city"><label>City / Area</label><input id="f-city" placeholder="Surat, Gujarat"/><span class="field-err">Required</span></div>
+  </div>
+  <div class="f"><label>What do you want from your website? (optional)</label><textarea id="f-msg" rows="3" placeholder="e.g. Show my menu, let customers order on WhatsApp, appear on Google Maps..."></textarea></div>
+  <div class="f"><label>How did you hear about Flowmatic?</label>
+    <select id="f-source">
+      <option value="">Select (optional)</option>
+      <option>WhatsApp</option>
+      <option>Instagram</option>
+      <option>Google search</option>
+      <option>Friend or referral</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <button class="btn" id="submit-btn" onclick="submitForm()">Send — I'm interested!</button>
+</div>
+<div class="success" id="success-box">
+  <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
+  <h2>Got it!</h2>
+  <p>Ashish will personally reach out within 24 hours on WhatsApp or email.<br><br>Talk soon!</p>
+</div>
+<script>
+function submitForm(){
+  var btn=document.getElementById('submit-btn');
+  var ok=true;
+  function chk(id,fid,test){
+    var v=document.getElementById(id).value.trim();
+    var f=document.getElementById(fid);
+    if(!test(v)){f.classList.add('error');ok=false;}else f.classList.remove('error');
+    return v;
+  }
+  var name=chk('f-name','ff-name',function(v){return v.length>0;});
+  var phone=chk('f-phone','ff-phone',function(v){return v.length>=7;});
+  var email=chk('f-email','ff-email',function(v){return v.indexOf('@')>0;});
+  var business=chk('f-business','ff-business',function(v){return v.length>0;});
+  var type=chk('f-type','ff-type',function(v){return v.length>0;});
+  var city=chk('f-city','ff-city',function(v){return v.length>0;});
+  if(!ok)return;
+  btn.disabled=true;btn.textContent='Sending...';
+  fetch('../content.json').then(function(r){return r.json();}).then(function(d){
+    var url=d.contact&&d.contact.appsScriptUrl;
+    if(!url)throw new Error('no url');
+    return fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,phone:phone,email:email,business:business,type:type,city:city,
+        message:document.getElementById('f-msg').value.trim(),
+        source:'intake form / '+(document.getElementById('f-source').value||'unknown')})});
+  }).then(function(){
+    document.getElementById('form-wrap').style.display='none';
+    document.getElementById('success-box').style.display='block';
+  }).catch(function(){
+    btn.disabled=false;btn.textContent='Send — I\'m interested!';
+    alert('Something went wrong. Please WhatsApp Ashish directly.');
+  });
+}
+</script>
+</body>
+</html>
