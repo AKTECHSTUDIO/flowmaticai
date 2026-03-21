@@ -1,0 +1,151 @@
+{
+  "site": {
+    "brandFirst": "flow",
+    "brandAccent": "matic",
+    "tagline": "Get Your Shop Online",
+    "pageTitle": "Flowmatic — Get Your Shop Online",
+    "metaDescription": "I help small shops and vendors build a website and reach new customers online. No tech knowledge needed.",
+    "faviconUrl": "/img/flowmatic_favicon.png",
+    "ogTitle": "Flowmatic — Get Your Shop Online",
+    "ogDescription": "Website, Google Maps listing and WhatsApp bot for your shop. Done in 3–7 days from ₹3,999.",
+    "ogUrl": "https://flowmaticai.netlify.app"
+  },
+  "colors": {
+    "primary": "#d4522a",
+    "secondary": "#e8a87c",
+    "background": "#faf9f6",
+    "ink": "#0a0a0a"
+  },
+  "nav": {
+    "links": [
+      { "label": "How it works", "href": "#how", "cta": false },
+      { "label": "Services",     "href": "pages/services.html", "cta": false },
+      { "label": "Our Work",     "href": "pages/portfolio.html", "cta": false },
+      { "label": "About",        "href": "#about", "cta": false },
+      { "label": "Get in touch", "href": "#contact", "cta": true }
+    ]
+  },
+  "hero": {
+    "badge": "Now taking new clients",
+    "headlineLine1": "Your shop is great.",
+    "headlineLine2": "found online.",
+    "subheading": "I help small shops, stores, and vendors build a website and reach new customers online — using simple AI tools that work while you focus on your business. No tech knowledge needed at all.",
+    "primaryBtn": "Get my shop online",
+    "secondaryBtn": "See how it works",
+    "pills": [
+      "🛒 Kirana & grocery stores",
+      "👗 Clothing & boutique shops",
+      "🍱 Tiffin & food services",
+      "💆 Salons & parlours",
+      "🛠️ Repair & service shops",
+      "📦 Street & market vendors"
+    ]
+  },
+  "stats": [
+    { "number": "3", "suffix": "–7", "label": "days to get your business live online" },
+    { "number": "₹0", "suffix": " tech", "label": "knowledge required from you" },
+    { "number": "24", "suffix": "/7", "label": "your website works even when you're closed" }
+  ],
+  "howItWorks": {
+    "label": "How it works",
+    "title": "From zero to online in just a few days.",
+    "subtitle": "You focus on your business. I handle every bit of the tech — from start to finish.",
+    "steps": [
+      { "tag": "Day 1",   "title": "We have a quick chat",        "body": "Tell me about your shop — what you sell, who your customers are, and what you want. No forms or jargon. A simple conversation on WhatsApp or a call is all it takes." },
+      { "tag": "Day 2–5", "title": "I build your presence",       "body": "I create your website, set up your Google Business listing so you appear on Maps, and add smart tools like WhatsApp auto-replies — all customised for your shop." },
+      { "tag": "Ongoing", "title": "Customers start finding you", "body": "Your shop is live and visible online 24/7. New customers discover you through Google and your website. I stay available for updates and support whenever you need." }
+    ]
+  },
+  "services": {
+    "label": "Services",
+    "title": "Everything your shop needs to grow online.",
+    "items": [
+      { "icon": "🌐", "title": "A real website for your shop",              "body": "A clean, mobile-friendly site showing your products, services, location, timings, and contact details. Looks professional and works on every phone and computer.", "wide": false },
+      { "icon": "📍", "title": "Google Maps & Business listing",            "body": "Get found when nearby customers search for what you sell. I set up your full Google Business profile with photos, hours, directions, and reviews — so you rank locally.", "wide": false },
+      { "icon": "💬", "title": "WhatsApp auto-reply bot",                   "body": "An AI-powered bot that instantly replies to customer messages even at midnight. Answers common questions, shares your menu or price list, and captures enquiries.", "wide": false },
+      { "icon": "📸", "title": "Product & menu showcase",                   "body": "A beautiful photo gallery or menu page so customers can browse what you offer before they visit or order. Great for food businesses, clothing shops, and service providers.", "wide": false },
+      { "icon": "🤖", "title": "Simple AI automation for your daily tasks", "body": "Small, practical automations that save real time — like sending order confirmations, collecting customer feedback, notifying regulars about new offers, or auto-sorting enquiry messages. Nothing overwhelming. Just tools that genuinely make your workday easier.", "wide": true }
+    ]
+  },
+  "about": {
+    "label": "About",
+    "title": "One person, fully focused on your shop.",
+    "paragraphs": [
+      "Hi, I'm Ashish — the founder of Flowmatic. I started this because I kept seeing great local shops and vendors struggle to reach new customers, simply because they had no online presence.",
+      "A neighbourhood tailor with decades of skill. A street food stall with the best chaat in the area. A kirana store that every local family relies on. All invisible on Google.",
+      "I'm not a big agency. I'm one person who personally builds your website, sets up your Google listing, and makes sure everything works. You'll always talk directly to me — no middlemen, no support tickets, no runaround.",
+      "My mission is simple: take the same online tools that big brands use to reach customers, and bring them to every small shop and vendor in India."
+    ],
+    "values": [
+      { "title": "Fully honest pricing",     "desc": "No hidden fees, no confusing contracts. You know exactly what you get and what it costs before we start." },
+      { "title": "Built for real people",    "desc": "Everything is simple to understand. You don't need to know anything about tech — that's my job." },
+      { "title": "Always directly reachable","desc": "Message me on WhatsApp anytime. I reply personally and fix things fast — no waiting around." }
+    ],
+    "founderInitial": "A",
+    "founderHeading": "Hey, I'm Ashish. I built this for shops like yours.",
+    "founderParagraphs": [
+      "I saw that most small shop owners and vendors have no way to tell people online that they even exist — and that feels deeply unfair when they're running a genuinely good business.",
+      "So I decided to do something about it. I build websites and set up AI tools specifically for small, local businesses — at a price that actually makes sense for them.",
+      "If you have a shop and want more customers to discover you, let's have a quick chat. No pressure at all."
+    ],
+    "founderSignature": "— Ashish, Founder of Flowmatic"
+  },
+  "testimonials": {
+    "label": "Happy clients",
+    "title": "From real shop owners just like you.",
+    "items": [
+      { "quote": "\"Ashish built my salon's website in 4 days. Now I get 5–6 new walk-in customers every week just from Google. I didn't have to do anything technical myself.\"", "name": "Pooja Mehta",  "business": "Beauty parlour, Ahmedabad",      "initial": "P" },
+      { "quote": "\"My tiffin orders doubled after he set up the WhatsApp auto-reply and Google listing. Customers message at night and get an instant reply. It's been a real game changer.\"", "name": "Ramesh Patel", "business": "Home tiffin service, Surat",       "initial": "R" },
+      { "quote": "\"I sell handmade clothes and never thought I could have a proper website. Flowmatic made it happen at an affordable price and it looks genuinely professional.\"",        "name": "Sunita Joshi", "business": "Handmade clothing shop, Vadodara", "initial": "S" }
+    ]
+  },
+  "pricing": {
+    "label": "Pricing",
+    "title": "Simple, affordable prices for every budget.",
+    "subtitle": "No hidden charges. No long-term lock-ins. Pay once to get online, add monthly care if you need it.",
+    "plans": [
+      {
+        "tier": "Starter",
+        "amount": "3,999",
+        "note": "one-time setup fee",
+        "featured": false,
+        "badge": "",
+        "buttonText": "Get started",
+        "features": ["Single-page website","Mobile-friendly design","Google Business listing setup","Contact & enquiry form","WhatsApp click-to-chat button"]
+      },
+      {
+        "tier": "Growth",
+        "amount": "7,999",
+        "note": "one-time setup fee",
+        "featured": true,
+        "badge": "Most popular",
+        "buttonText": "Get started",
+        "features": ["Multi-page website","Products or menu showcase page","Google Maps + reviews setup","WhatsApp AI auto-reply bot","Basic SEO so Google finds you","1 month of free support included"]
+      },
+      {
+        "tier": "Monthly Care",
+        "amount": "999",
+        "note": "per month — add to any plan",
+        "featured": false,
+        "badge": "",
+        "buttonText": "Add to any plan",
+        "features": ["Update products, photos & offers","Keep Google listing fresh","Monthly performance check-in","Priority WhatsApp support"]
+      }
+    ]
+  },
+  "contact": {
+    "label": "Get in touch",
+    "title": "Ready to get your shop online?",
+    "subtitle": "Fill in a few quick details and I'll personally reach out within 24 hours for a free, no-pressure chat about your business.",
+    "submitBtn": "Send my details — let's talk",
+    "successMessage": "Got it! Ashish will reach out to you personally within 24 hours. Talk soon!",
+    "noteText": "No spam. No sales pitch. Just a friendly conversation about your shop.",
+    "appsScriptUrl": "https://script.google.com/macros/s/AKfycbyNP1dpmsA6EVnOoMRdCaRKEed_tnP-iOIEbdKxLV2jM1WcG2Cz4cb97CySRHWpXpMU/exec"
+  },
+  "footer": {
+    "copyright": "2025 Flowmatic — Built by Ashish, for small businesses across India.",
+    "email": "ashishkushwaha88643@gmail.com",
+    "emailDisplay": "hello@bizautomate.io",
+    "whatsapp": "919773174942"
+  }
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"/>
+<title>Flowmatic Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="admin.css"/>
+<style>
+/* Extra admin styles for JSON mode */
+.github-setup{padding:2rem;background:#0e1f4a;border:1px solid #1e3a8a;border-radius:12px;margin-bottom:1.5rem;}
+.github-setup h3{color:#93c5fd;font-size:.9rem;font-weight:600;margin-bottom:.5rem;}
+.github-setup p{color:#93c5fd;font-size:.78rem;line-height:1.6;margin-bottom:.75rem;opacity:.8;}
+.gh-inputs{display:grid;gap:.5rem;}
+.gh-input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:.55rem .8rem;color:#fff;font-size:.82rem;font-family:'DM Sans',sans-serif;outline:none;}
+.gh-input:focus{border-color:#93c5fd;}
+.gh-input::placeholder{color:rgba(255,255,255,.3);}
+.gh-save-btn{margin-top:.5rem;background:#1e3a8a;color:#93c5fd;border:1px solid #2563eb;padding:.5rem 1rem;border-radius:8px;font-size:.78rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;}
+.gh-save-btn:hover{background:#2563eb;color:#fff;}
+.gh-status{font-size:.72rem;margin-top:.4rem;color:#93c5fd;opacity:.7;}
+.save-indicator{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--t3);}
+.save-dot{width:8px;height:8px;border-radius:50%;background:var(--t3);}
+.save-dot.saved{background:var(--green);}
+.save-dot.saving{background:var(--pop2);animation:pulse 1s infinite;}
+.save-dot.error{background:#e24b4a;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.btn-publish{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:none;padding:.65rem 1.25rem;border-radius:var(--r);font-size:.8rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;letter-spacing:.02em;}
+.btn-publish:hover{background:linear-gradient(135deg,#2563eb,#3b82f6);transform:translateY(-1px);}
+.btn-publish:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.preview-link{color:var(--pop2);font-size:.72rem;text-decoration:none;display:block;margin-top:.35rem;}
+.preview-link:hover{text-decoration:underline;}
+.section-sep{height:1px;background:var(--b1);margin:1.5rem 0;}
+</style>
+</head>
+<body>
+<div id="sidebar">
+  <div class="brand">
+    <div class="brand-name">flow<span>matic</span></div>
+    <span class="brand-tag">ADMIN</span>
+  </div>
+  <div class="nav-scroll">
+    <div class="nav-group">Site settings</div>
+    <button class="nav-btn on" data-panel="general">⚙️ General &amp; SEO</button>
+    <button class="nav-btn" data-panel="colors">🎨 Colors</button>
+    <div class="nav-group">Page sections</div>
+    <button class="nav-btn" data-panel="nav">🔗 Navigation</button>
+    <button class="nav-btn" data-panel="hero">🏠 Hero</button>
+    <button class="nav-btn" data-panel="stats">📊 Stats bar</button>
+    <button class="nav-btn" data-panel="how">📋 How it works</button>
+    <button class="nav-btn" data-panel="services">⭐ Services</button>
+    <button class="nav-btn" data-panel="about">👤 About / Founder</button>
+    <button class="nav-btn" data-panel="testi">💬 Testimonials</button>
+    <button class="nav-btn" data-panel="pricing">💰 Pricing</button>
+    <button class="nav-btn" data-panel="contact">📩 Contact form</button>
+    <button class="nav-btn" data-panel="footer">📄 Footer</button>
+    <div class="nav-group">Publish</div>
+    <button class="nav-btn" data-panel="github">🚀 GitHub / Deploy</button>
+  </div>
+  <div class="sidebar-foot" style="flex-direction:column;gap:.5rem;">
+    <div class="save-indicator"><div class="save-dot" id="save-dot"></div><span id="save-label">Loading...</span></div>
+    <div style="display:flex;gap:.5rem;">
+      <a href="../index.html" target="_blank" class="btn-prev" style="text-decoration:none;text-align:center;">👁 Preview</a>
+      <button class="btn-exp btn-publish" id="btn-publish" disabled>🚀 Publish</button>
+    </div>
+  </div>
+</div>
+
+<div id="main">
+
+  <!-- GENERAL -->
+  <div class="panel on" id="p-general">
+    <div class="ph"><h2>General &amp; SEO</h2><p>Brand name, page title and meta description. Changes saved automatically to content.json.</p></div>
+    <div class="card">
+      <div class="ct">Brand name</div>
+      <div class="row2">
+        <div class="f"><label>First part</label><input id="g-b1" data-path="site.brandFirst"/></div>
+        <div class="f"><label>Accent part (colour)</label><input id="g-b2" data-path="site.brandAccent"/></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">SEO</div>
+      <div class="f"><label>Page title</label><input id="g-title" data-path="site.pageTitle"/></div>
+      <div class="f"><label>Meta description</label><textarea id="g-desc" data-path="site.metaDescription"></textarea></div>
+      <div class="f"><label>OG title</label><input id="g-og-title" data-path="site.ogTitle"/></div>
+      <div class="f"><label>OG description</label><textarea id="g-og-desc" data-path="site.ogDescription"></textarea></div>
+      <div class="f"><label>Site URL</label><input id="g-url" data-path="site.ogUrl"/></div>
+      <div class="f"><label>Favicon URL</label><input id="g-fav" data-path="site.faviconUrl"/><div class="hint">e.g. /img/favicon.ico</div></div>
+    </div>
+  </div>
+
+  <!-- COLORS -->
+  <div class="panel" id="p-colors">
+    <div class="ph"><h2>Colors</h2><p>All colors update live on the site via content.json.</p></div>
+    <div class="card">
+      <div class="f"><label>Primary accent</label><div class="cr"><input type="color" id="cp-pop"/><input type="text" id="ct-pop" data-path="colors.primary"/></div></div>
+      <div class="f"><label>Secondary accent</label><div class="cr"><input type="color" id="cp-pop2"/><input type="text" id="ct-pop2" data-path="colors.secondary"/></div></div>
+      <div class="sep"></div>
+      <div class="f"><label>Page background</label><div class="cr"><input type="color" id="cp-bg"/><input type="text" id="ct-bg" data-path="colors.background"/></div></div>
+      <div class="f"><label>Dark ink</label><div class="cr"><input type="color" id="cp-ink"/><input type="text" id="ct-ink" data-path="colors.ink"/></div></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="panel" id="p-nav">
+    <div class="ph"><h2>Navigation</h2><p>Add, edit or remove nav links.</p></div>
+    <div class="card">
+      <div class="ct">Nav links</div>
+      <div id="nav-wrap"></div>
+      <div class="add-row"><button class="add-row-btn" id="btn-add-nav">+ Add nav link</button></div>
+    </div>
+    <div class="card">
+      <div class="ct">CTA button (last item)</div>
+      <div class="hint" style="margin-bottom:.75rem;">Mark a link as CTA to give it a filled button style. Do this from the toggle in each nav link above.</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="panel" id="p-hero">
+    <div class="ph"><h2>Hero</h2><p>The first section visitors see.</p></div>
+    <div class="card">
+      <div class="f"><label>Badge text</label><input id="h-badge" data-path="hero.badge"/></div>
+      <div class="f"><label>Headline line 1</label><input id="h-h1" data-path="hero.headlineLine1"/></div>
+      <div class="f"><label>Headline line 2 (italic)</label><input id="h-h2" data-path="hero.headlineLine2"/></div>
+      <div class="f"><label>Subheading</label><textarea id="h-sub" data-path="hero.subheading"></textarea></div>
+      <div class="row2">
+        <div class="f"><label>Primary button</label><input id="h-btn1" data-path="hero.primaryBtn"/></div>
+        <div class="f"><label>Secondary button</label><input id="h-btn2" data-path="hero.secondaryBtn"/></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Business type pills</div>
+      <div id="pills-wrap" class="pill-wrap"></div>
+      <div class="pill-add"><input id="pill-inp" placeholder="e.g. 🏥 Clinics"/><button class="badd" id="btn-add-pill">+ Add</button></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="panel" id="p-stats">
+    <div class="ph"><h2>Stats Bar</h2><p>The 3 numbers on the dark banner.</p></div>
+    <div id="stats-wrap"></div>
+    <div class="add-row"><button class="add-row-btn" id="btn-add-stat">+ Add stat</button></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="panel" id="p-how">
+    <div class="ph"><h2>How It Works</h2><p>Edit steps or add more.</p></div>
+    <div class="card">
+      <div class="row2">
+        <div class="f"><label>Section label</label><input id="hw-lbl" data-path="howItWorks.label"/></div>
+        <div class="f"><label>Title</label><input id="hw-tit" data-path="howItWorks.title"/></div>
+      </div>
+      <div class="f"><label>Subtitle</label><textarea id="hw-sub" data-path="howItWorks.subtitle"></textarea></div>
+    </div>
+    <div id="steps-wrap"></div>
+    <div class="add-row"><button class="add-row-btn" id="btn-add-step">+ Add step</button></div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="panel" id="p-services">
+    <div class="ph"><h2>Services</h2><p>Edit, add or remove service cards.</p></div>
+    <div class="card">
+      <div class="row2">
+        <div class="f"><label>Section label</label><input id="svc-lbl" data-path="services.label"/></div>
+        <div class="f"><label>Title</label><input id="svc-tit" data-path="services.title"/></div>
+      </div>
+    </div>
+    <div id="svc-wrap"></div>
+    <div class="add-row"><button class="add-row-btn" id="btn-add-svc">+ Add service card</button></div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="panel" id="p-about">
+    <div class="ph"><h2>About / Founder</h2><p>Your story, values, and founder card.</p></div>
+    <div class="card">
+      <div class="row2">
+        <div class="f"><label>Label</label><input id="ab-lbl" data-path="about.label"/></div>
+        <div class="f"><label>Title</label><input id="ab-tit" data-path="about.title"/></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Story paragraphs</div>
+      <div id="about-paras-wrap"></div>
+      <div class="add-row"><button class="add-row-btn" id="btn-add-para">+ Add paragraph</button></div>
+    </div>
+    <div class="card">
+      <div class="ct">Values</div>
+      <div id="values-wrap"></div>
+      <div class="add-row"><button class="add-row-btn" id="btn-add-value">+ Add value</button></div>
+    </div>
+    <div class="card">
+      <div class="ct">Founder card</div>
+      <div class="row2">
+        <div class="f"><label>Avatar initial</label><input id="ab-ini" data-path="about.founderInitial" maxlength="2"/></div>
+        <div class="f"><label>Heading</label><input id="ab-ch" data-path="about.founderHeading"/></div>
+      </div>
+      <div id="founder-paras-wrap"></div>
+      <div class="add-row"><button class="add-row-btn" id="btn-add-founder-para">+ Add paragraph</button></div>
+      <div class="f" style="margin-top:.75rem;"><label>Signature</label><input id="ab-sig" data-path="about.founderSignature"/></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="panel" id="p-testi">
+    <div class="ph"><h2>Testimonials</h2><p>Add or edit client quotes.</p></div>
+    <div class="card">
+      <div class="row2">
+        <div class="f"><label>Label</label><input id="ts-lbl" data-path="testimonials.label"/></div>
+        <div class="f"><label>Title</label><input id="ts-tit" data-path="testimonials.title"/></div>
+      </div>
+    </div>
+    <div id="testi-wrap"></div>
+    <div class="add-row"><button class="add-row-btn" id="btn-add-testi">+ Add testimonial</button></div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="panel" id="p-pricing">
+    <div class="ph"><h2>Pricing</h2><p>Edit or add pricing plans.</p></div>
+    <div class="card">
+      <div class="row2">
+        <div class="f"><label>Label</label><input id="pr-lbl" data-path="pricing.label"/></div>
+        <div class="f"><label>Title</label><input id="pr-tit" data-path="pricing.title"/></div>
+      </div>
+      <div class="f"><label>Subtitle</label><textarea id="pr-sub" data-path="pricing.subtitle"></textarea></div>
+    </div>
+    <div id="price-wrap"></div>
+    <div class="add-row"><button class="add-row-btn" id="btn-add-price">+ Add pricing plan</button></div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="panel" id="p-contact">
+    <div class="ph"><h2>Contact Form</h2><p>Section text and form messages.</p></div>
+    <div class="card">
+      <div class="row2">
+        <div class="f"><label>Label</label><input id="ct-lbl" data-path="contact.label"/></div>
+        <div class="f"><label>Title</label><input id="ct-tit" data-path="contact.title"/></div>
+      </div>
+      <div class="f"><label>Subtitle</label><textarea id="ct-sub" data-path="contact.subtitle"></textarea></div>
+      <div class="f"><label>Submit button</label><input id="ct-btn" data-path="contact.submitBtn"/></div>
+      <div class="f"><label>Success message</label><input id="ct-ok" data-path="contact.successMessage"/></div>
+      <div class="f"><label>Note below form</label><input id="ct-note" data-path="contact.noteText"/></div>
+      <div class="f"><label>Apps Script URL</label><input id="ct-url" data-path="contact.appsScriptUrl"/></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="panel" id="p-footer">
+    <div class="ph"><h2>Footer</h2><p>Copyright line and contact links.</p></div>
+    <div class="card">
+      <div class="f"><label>Copyright text</label><input id="ft-copy" data-path="footer.copyright"/></div>
+      <div class="f"><label>Email (mailto)</label><input id="ft-email" data-path="footer.email"/></div>
+      <div class="f"><label>Email display text</label><input id="ft-elbl" data-path="footer.emailDisplay"/></div>
+      <div class="f"><label>WhatsApp number (no + or spaces)</label><input id="ft-wa" data-path="footer.whatsapp"/><div class="hint">e.g. 919773174942</div></div>
+    </div>
+  </div>
+
+  <!-- GITHUB / DEPLOY -->
+  <div class="panel" id="p-github">
+    <div class="ph"><h2>GitHub &amp; Deploy</h2><p>Connect to GitHub so changes publish live on Netlify automatically.</p></div>
+
+    <div class="github-setup">
+      <h3>🔧 One-time setup (do this once)</h3>
+      <p>1. Create a free GitHub account at github.com<br>
+         2. Create a new repository called <strong>flowmatic-site</strong><br>
+         3. Go to GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens<br>
+         4. Create a token with <strong>Contents: Read and Write</strong> permission for your repo<br>
+         5. In Netlify, connect your site to the GitHub repo<br>
+         6. Paste your details below — they're saved only in your browser</p>
+      <div class="gh-inputs">
+        <input class="gh-input" id="gh-token" type="password" placeholder="GitHub personal access token (ghp_...)"/>
+        <input class="gh-input" id="gh-owner" placeholder="GitHub username (e.g. ashishkushwaha)"/>
+        <input class="gh-input" id="gh-repo"  placeholder="Repository name (e.g. flowmatic-site)"/>
+        <input class="gh-input" id="gh-branch" placeholder="Branch (default: main)" value="main"/>
+        <input class="gh-input" id="gh-site-url" placeholder="Your Netlify URL (e.g. https://flowmaticai.netlify.app)"/>
+      </div>
+      <button class="gh-save-btn" id="btn-save-gh-config">Save GitHub config</button>
+      <div class="gh-status" id="gh-status"></div>
+    </div>
+
+    <div class="card">
+      <div class="ct">How publishing works</div>
+      <div class="info" style="margin-top:0;">
+        When you click <strong>🚀 Publish</strong>:<br><br>
+        1. Your edited content.json is pushed to GitHub<br>
+        2. Netlify detects the change and rebuilds the site<br>
+        3. Your live site at flowmaticai.netlify.app updates in ~30 seconds<br><br>
+        <strong>No coding. No FTP. Just click Publish.</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ct">Manual fallback</div>
+      <div class="info" style="margin-top:0;">
+        If you prefer not to use GitHub: click <strong>⬇ Download JSON</strong> below, then upload the file to your Netlify site via the Netlify dashboard → Deploys → Drag and drop.
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="add-row-btn" id="btn-download-json">⬇ Download content.json</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #main -->
+<div id="toast">Saved</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
